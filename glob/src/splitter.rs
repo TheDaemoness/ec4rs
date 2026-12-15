@@ -68,6 +68,24 @@ impl<'a> Splitter<'a> {
         Some(self)
     }
 
+    /// After a separator has been matched, steps to the path component before it
+    /// so that a wildcard can match that component.
+    /// Returns `None` if there is no such component.
+    pub fn enter_segment(mut self) -> Option<Self> {
+        use std::path::Component as C;
+        if self.part.is_empty() && self.matched_sep {
+            self.matched_sep = false;
+            if !matches!(
+                self.iter.clone().next_back(),
+                Some(C::Normal(_) | C::ParentDir)
+            ) {
+                return None;
+            }
+            return self.next();
+        }
+        Some(self)
+    }
+
     pub fn match_any(mut self, path_sep: bool) -> Option<Self> {
         if !self.part.is_empty() {
             self.part = self.part.split_last().unwrap().1;

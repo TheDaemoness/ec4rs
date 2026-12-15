@@ -68,7 +68,6 @@ impl<'a, 'b> SaveStack<'a, 'b> {
             // There's a continue in here, don't panic.
             break match self.stack.pop()? {
                 SavePoint::Rewind(splitter, globs, matcher) => {
-                    self.stack.pop();
                     self.globs = globs;
                     self.globs.add_matcher(matcher);
                     Some(splitter)

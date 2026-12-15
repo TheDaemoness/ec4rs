@@ -15,7 +15,15 @@ pub fn parse(glob: &str) -> Glob {
                     }
                 }
                 '?' => retval.push(Matcher::AnyChar),
-                '*' => retval.push(Matcher::AnySeq(matches!(chars.peek(), Some('*')))),
+                '*' => {
+                    // Consecutive asterisks are a single wildcard that can cross separators.
+                    let mut crosses_sep = false;
+                    while chars.peek() == Some(&'*') {
+                        chars.next();
+                        crosses_sep = true;
+                    }
+                    retval.push(Matcher::AnySeq(crosses_sep));
+                }
                 '[' => {
                     let (retval_n, chars_n) = super::charclass::parse(retval, chars);
                     retval = retval_n;
