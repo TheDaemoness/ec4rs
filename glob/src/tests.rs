@@ -136,6 +136,12 @@ fn charclass_slash() {
 }
 
 #[test]
+fn charclass_leading_bracket() {
+    test("[]a]", ["/]", "/a"], ["/[]a]", "/b", "/"]);
+    test("[!]a]", ["/b"], ["/]", "/a", "/"]);
+}
+
+#[test]
 fn charclass_range() {
     test("[a-c]", ["/a", "/b", "/c"], ["/d"]);
     test("[-]", ["/-"], ["/"]);

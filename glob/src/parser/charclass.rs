@@ -8,6 +8,13 @@ fn grow_char_class(chars: &mut Chars<'_>, charclass: &mut BTreeSet<char>) -> Opt
     // Previous character.
     let mut pc = '[';
     let mut not_at_start = false;
+    // A closing bracket right after the opening one (or after the `!`) is a literal member.
+    if chars.peek() == Some(&']') {
+        chars.next();
+        charclass.insert(']');
+        pc = ']';
+        not_at_start = true;
+    }
     loop {
         match chars.next()? {
             ']' => return Some(()),
