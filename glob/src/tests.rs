@@ -85,6 +85,32 @@ fn star() {
 }
 
 #[test]
+fn wildcard_segment() {
+    test(
+        "*/foo",
+        ["/bar/foo", "bar/foo", "/.bar/foo", "/b/foo"],
+        ["/foo", "foo", "/bar/baz/foo", "/bar/foobar", "/bar/baz"],
+    );
+    test(
+        "foo/*/baz",
+        ["/foo/bar/baz", "/foo/b/baz"],
+        ["/foo/baz", "/foo/a/b/baz", "/bar/foo/x/baz"],
+    );
+    test("foo/?/baz", ["/foo/b/baz"], ["/foo/baz", "/foo/ba/baz"]);
+    test(
+        "[ab]/foo",
+        ["/a/foo", "/b/foo"],
+        ["/foo", "/c/foo", "/ab/foo"],
+    );
+    test("[!ab]/foo", ["/c/foo"], ["/foo", "/a/foo", "/cc/foo"]);
+    test("?/foo", ["/a/foo"], ["/foo", "/ab/foo"]);
+    test("{1..3}/foo", ["/1/foo", "/3/foo"], ["/foo", "/4/foo"]);
+    test("foo/{1..3}/baz", ["/foo/2/baz"], ["/foo/baz", "/foo/4/baz"]);
+    test("*/**", ["/x/a", "/x/a/b"], ["/x"]);
+    test("{a/**,b}", ["/b", "/a/b", "/a/b/c"], ["/c"]);
+}
+
+#[test]
 fn doublestar() {
     test("**.foo", ["/a.foo", "/a/a.foo", "/a/b.foo", "/.foo"], []);
     test(

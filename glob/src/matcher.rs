@@ -18,6 +18,13 @@ fn try_match<'a, 'b>(
     matcher: &'b Matcher,
     state: &mut super::stack::SaveStack<'a, 'b>,
 ) -> Option<Splitter<'a>> {
+    // Wildcards that directly follow a separator apply to the component before it.
+    let splitter = match matcher {
+        Matcher::AnySeq(false) | Matcher::AnyChar | Matcher::CharClass(..) | Matcher::Range(..) => {
+            splitter.enter_segment()?
+        }
+        _ => splitter,
+    };
     match matcher {
         Matcher::End => splitter.match_end(),
         Matcher::Sep => splitter.match_sep(),
