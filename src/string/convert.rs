@@ -70,11 +70,7 @@ impl ToSharedString for bool {
     }
 
     fn try_as_str(&self) -> Option<&str> {
-        if *self {
-            Some("true")
-        } else {
-            Some("false")
-        }
+        if *self { Some("true") } else { Some("false") }
     }
 }
 
@@ -102,7 +98,7 @@ pub struct ParseError<E> {
 
 impl<E: std::fmt::Display> std::fmt::Display for ParseError<E> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "parse error: {}", &self.error)
+        write!(f, "parse error: {}", self.error)
     }
 }
 

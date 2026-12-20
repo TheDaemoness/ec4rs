@@ -1,7 +1,7 @@
+use crate::Properties;
 use crate::glob::Pattern;
 use crate::properties::PropertiesSink;
 use crate::string::{ParseError, ToSharedString};
-use crate::Properties;
 
 use std::path::Path;
 

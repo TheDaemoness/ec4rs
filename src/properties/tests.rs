@@ -1,4 +1,4 @@
-use crate::{string::SharedString, Properties, PropertiesSource};
+use crate::{Properties, PropertiesSource, string::SharedString};
 
 static BASIC_KEYS: [&str; 4] = ["2", "3", "0", "1"];
 static ALT_VALUES: [&str; 4] = ["a", "b", "c", "d"];

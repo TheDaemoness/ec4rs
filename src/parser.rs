@@ -2,6 +2,8 @@
 #[cfg(test)]
 mod tests;
 
+use crate::ParseError;
+use crate::Section;
 use crate::cache::Cache;
 use crate::cache::CommonKeyCache;
 use crate::cache::CommonValueCache;
@@ -9,8 +11,6 @@ use crate::glob::Pattern;
 use crate::linereader::LineReader;
 use crate::preamble::Preamble;
 use crate::properties::PropertiesSink;
-use crate::ParseError;
-use crate::Section;
 use std::io;
 use std::path::Path;
 

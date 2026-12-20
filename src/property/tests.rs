@@ -50,8 +50,8 @@ fn standard_keys_matches() {
 
 #[test]
 fn spelling_language() {
-    use crate::string::SharedString;
     use crate::PropertyValue;
+    use crate::string::SharedString;
     // This is more testing language-tags than anything,
     // but for language-tags to be useful here,
     let testcase_en = SharedString::new_static("en");

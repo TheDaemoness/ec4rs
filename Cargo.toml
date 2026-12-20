@@ -9,9 +9,9 @@ license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/TheDaemoness/ec4rs"
 
-edition = "2021"
+edition = "2024"
 include = ["/src", "/README.md", "/rustdoc.md"]
-rust-version = "1.79.0" # std::path::absolute
+rust-version = "1.85.0" # 2024 edition
 version = "2.0.0-rc.1"
 
 [workspace]
@@ -32,3 +32,6 @@ unic-locale = { version = "0.9.6", optional = true }
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "doc_unstable"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(doc_unstable)'] }

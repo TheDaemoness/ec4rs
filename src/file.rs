@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use crate::{
-    glob::Pattern, properties::PropertiesSink, string::Source, ConfigParser, Error, ParseError,
-    PropertiesSource, Section,
+    ConfigParser, Error, ParseError, PropertiesSource, Section, glob::Pattern,
+    properties::PropertiesSink, string::Source,
 };
 
 /// Convenience wrapper for a [`ConfigParser`] that reads files.

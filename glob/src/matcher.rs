@@ -57,13 +57,10 @@ pub fn matches<'a>(path: &'a std::path::Path, glob: &Glob) -> Option<Splitter<'a
     let mut state = super::stack::SaveStack::new(&splitter, glob);
     loop {
         if let Some(matcher) = state.globs().next() {
-            if let Some(splitter_new) = try_match(splitter, matcher, &mut state) {
-                splitter = splitter_new;
-            } else if let Some(splitter_new) = state.restore() {
-                splitter = splitter_new;
-            } else {
-                return None;
-            }
+            splitter = match try_match(splitter, matcher, &mut state) {
+                Some(splitter_new) => splitter_new,
+                None => state.restore()?,
+            };
         } else {
             return Some(splitter);
         }

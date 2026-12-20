@@ -1,5 +1,5 @@
-use crate::linereader::*;
 use crate::ParseError;
+use crate::linereader::*;
 
 fn test_lines(lines: &[(&'static str, Line<'static>)]) {
     for (line, expected) in lines {

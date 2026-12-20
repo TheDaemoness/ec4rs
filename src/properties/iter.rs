@@ -5,7 +5,7 @@ macro_rules! impls {
         impl<'a> Iterator for $name<'a> {
             type Item = (&'a str, $valuetype);
             fn next(&mut self) -> Option<Self::Item> {
-                let (ref key, val) = self.0.next()?;
+                let (key, val) = self.0.next()?;
                 Some((key, val))
             }
 
@@ -16,7 +16,7 @@ macro_rules! impls {
         impl<'a> DoubleEndedIterator for $name<'a> {
             fn next_back(&mut self) -> Option<Self::Item> {
                 let pair = self.0.next_back()?;
-                let (ref key, val) = pair;
+                let (key, val) = pair;
                 Some((key, val))
             }
         }

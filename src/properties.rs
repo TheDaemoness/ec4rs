@@ -5,8 +5,8 @@ mod tests;
 pub use iter::*;
 
 use crate::{
-    string::{SharedString, ToSharedString},
     PropertyKey, PropertyValue,
+    string::{SharedString, ToSharedString},
 };
 
 /// Map of key-value pairs ("properties").
