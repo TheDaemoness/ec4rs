@@ -55,7 +55,7 @@ excluding any pre-releases in between.
 ### Dependency changes
 
 - Increased MSRV to 1.79.
-- Added optional dependency on `ec4rs_glob` 1.0.0-rc.1.
+- Added optional dependency on `ec4rs_glob` 0.1.0.
 
 ## ec4rs_glob 0.1.0 (2026-07-21)
 

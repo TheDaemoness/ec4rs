@@ -41,6 +41,8 @@ ctest .
 ## Glob Library
 
 [![Check ec4rs_glob](https://github.com/TheDaemoness/ec4rs/actions/workflows/check-glob.yml/badge.svg)](https://github.com/TheDaemoness/ec4rs/actions/workflows/check-glob.yml)
+[![crates.io](https://img.shields.io/crates/v/ec4rs_glob.svg)](https://crates.io/crates/ec4rs_glob)
+[![API docs](https://docs.rs/ec4rs_glob/badge.svg)](https://docs.rs/ec4rs_glob)
 
 This repository also includes the [`ec4rs_glob`](/glob) library which is
 primarily intended for internal use but can be used by other projects. See
