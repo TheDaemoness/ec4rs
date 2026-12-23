@@ -12,7 +12,7 @@ repository = "https://github.com/TheDaemoness/ec4rs"
 edition = "2024"
 include = ["/src", "/README.md", "/rustdoc.md"]
 rust-version = "1.85.0" # 2024 edition
-version = "2.0.0-rc.1"
+version = "2.0.0-rc.2"
 
 [workspace]
 members = ["glob", "tools"]
@@ -25,7 +25,7 @@ globset = ["dep:globset"]
 track-source = []
 
 [dependencies]
-ec4rs_glob = { version = "0.1.0", path = "glob", optional = true }
+ec4rs_glob = { version = "0.1.1", path = "glob", optional = true }
 globset = { version = "0.4.16", optional = true, default-features = false }
 unic-locale = { version = "0.9.6", optional = true }
 

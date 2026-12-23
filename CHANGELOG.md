@@ -5,6 +5,28 @@ except for the version number and possibly dependency versions. As such,
 changes listed for each release shall be relative to the previous release,
 excluding any pre-releases in between.
 
+## ec4rs 2.0.0-rc.2 (2026-12-23)
+
+- Fixed `IndentStyle`, `EndOfLine`, and `Charset` not having `Unset` (#26).
+- Updated to the 2024 edition of Rust.
+
+### Dependency changes
+
+- Increased MSRV to 1.85.
+- Increased `ec4rs_glob` version requirement to 0.1.1.
+
+## ec4rs_glob 0.1.1 (2026-12-23)
+
+- Fixed wildcards before path separators not matching (#27).
+- Fixed negation being ignored in single-char character classes (#25).
+- Fixed leading `]` in char class NOT being treated as a literal (#28).
+- Improved performance when parsing alternatives in globs (#24).
+- Updated to the 2024 edition of Rust.
+
+### Dependency changes
+
+- Increased MSRV to 1.85.
+
 ## ec4rs 2.0.0-rc.1 (2026-07-21)
 
 - Reworked glob support.

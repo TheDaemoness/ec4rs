@@ -9,5 +9,5 @@ readme = "README.md"
 authors = ["TheDaemoness"]
 include = ["/src", "/README.md"]
 rust-version = "1.85" # 2024 edition
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
